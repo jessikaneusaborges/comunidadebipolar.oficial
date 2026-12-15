@@ -1,0 +1,43 @@
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/500-italic.css";
+@import "@fontsource/cormorant-garamond/400-italic.css";
+@import "@fontsource/lora/400.css";
+@import "@fontsource/lora/500.css";
+@import "@fontsource/lora/400-italic.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; }
+  body { @apply bg-sand font-serif text-ink antialiased; overflow-x: clip; }
+  ::selection { @apply bg-wine-light/50 text-ink; }
+  :focus-visible { outline: 2px solid #6e2531; outline-offset: 3px; }
+}
+
+@layer components {
+  .label { @apply text-[11px] uppercase tracking-label text-ink-soft; }
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-8 text-[12.5px] font-medium uppercase tracking-[0.12em] transition-colors duration-200;
+  }
+  .btn-wine { @apply btn bg-wine text-white hover:bg-wine-dark; }
+  .btn-line { @apply btn border border-wine/40 text-wine hover:border-wine hover:bg-wine hover:text-white; }
+  .rule { @apply block h-px w-12 bg-wine/40; }
+  .prose-el p { @apply mt-4 text-[15.5px] leading-[1.85] text-ink-soft; }
+  .prose-el h2 { @apply mt-10 font-display text-[30px] font-medium leading-tight text-ink; }
+  .prose-el ul { @apply mt-4 list-disc space-y-2 pl-5 text-[15.5px] leading-relaxed text-ink-soft marker:text-wine; }
+  .prose-el a { @apply text-wine-dark underline decoration-wine-light underline-offset-4 hover:text-ink; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+  body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #relatorio { border: 0; padding: 0; }
+}
